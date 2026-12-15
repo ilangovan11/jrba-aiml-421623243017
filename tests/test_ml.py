@@ -11,3 +11,16 @@ def test_encode_labels_ignores_case_and_spaces():
 def test_encode_labels_rejects_unknown_answer():
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+
+def test_split_and_scale_fits_scaler_on_training_data_only():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    a, b, c, d, scaler = ml_utils.split_and_scale(X, y)
+
+    assert len(a) == 30
+    assert len(b) == 10
+    assert sum(d) == 3
+
+    # Training data transformed by its own fitted scaler must have mean zero.
+    assert all(abs(value) < 1e-9 for value in a.mean(axis=0))
