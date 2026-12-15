@@ -45,3 +45,11 @@ def test_precision_recall_calculates_normal_values():
         [1, 1, 0, 0],
         [1, 0, 1, 0]
     ) == (0.5, 0.5)
+
+def test_f1_uses_harmonic_mean():
+    assert ml_utils.f1(0.75, 0.5) == 0.6
+
+
+def test_f1_handles_zero_values():
+    assert ml_utils.f1(0.0, 0.0) == 0.0
+    assert ml_utils.f1(0.0, 0.8) == 0.0
