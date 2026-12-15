@@ -28,3 +28,9 @@ def test_split_and_scale_fits_scaler_on_training_data_only():
 def test_threshold_equal_to_boundary_counts_as_churn():
     assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
     assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
+
+def test_confusion_counts_orders_tn_fp_fn_tp():
+    y_true = [0, 0, 0, 0, 1, 1, 1, 1]
+    y_pred = [0, 1, 1, 1, 0, 0, 1, 1]
+
+    assert ml_utils.confusion_counts(y_true, y_pred) == (1, 3, 2, 2)
