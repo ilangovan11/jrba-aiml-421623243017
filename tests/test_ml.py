@@ -34,3 +34,14 @@ def test_confusion_counts_orders_tn_fp_fn_tp():
     y_pred = [0, 1, 1, 1, 0, 0, 1, 1]
 
     assert ml_utils.confusion_counts(y_true, y_pred) == (1, 3, 2, 2)
+
+def test_precision_recall_handles_zero_denominators():
+    assert ml_utils.precision_recall([0, 1], [0, 0]) == (0.0, 0.0)
+    assert ml_utils.precision_recall([0, 0], [0, 0]) == (0.0, 0.0)
+
+
+def test_precision_recall_calculates_normal_values():
+    assert ml_utils.precision_recall(
+        [1, 1, 0, 0],
+        [1, 0, 1, 0]
+    ) == (0.5, 0.5)
