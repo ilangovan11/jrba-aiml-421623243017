@@ -24,3 +24,7 @@ def test_split_and_scale_fits_scaler_on_training_data_only():
 
     # Training data transformed by its own fitted scaler must have mean zero.
     assert all(abs(value) < 1e-9 for value in a.mean(axis=0))
+
+def test_threshold_equal_to_boundary_counts_as_churn():
+    assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
+    assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
